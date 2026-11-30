@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchday Fixtures</title>
+<meta name="theme-color" content="#040a26">
+<meta name="description" content="Premier League, Champions League, Championship and men's international fixtures.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Matchday">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: European night under the lights — polished, calm, premium
+   IDEA: the broadcast graphics of a big continental match night
+   PICTURE: deep navy band with a soft floodlight glow, holding the next kick-off as a sleek scorebug
+   COLOUR and TYPE: midnight navy throughout, silver-white text, electric cyan accent, club colours on badges; Saira Condensed for times and scores, Manrope for names
+   LAYOUT: compact band → slim sticky date bar → filters that scroll away → schedule with hanging times */
+:root{color-scheme:dark;
+--bg:#060d2e;--bg2:#0a1640;--panel:#0d1b4d;--panel2:#13245f;--line:#1e3173;
+--ink:#f1f4ff;--mute:#94a3d4;--acc:#38d6ff;--acc2:#7b5cff;--live:#ff5a7a;
+--pl:#c39bf5;--ucl:#38d6ff;--ch:#4fd79a;--int:#ffae5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.num{font-family:'Saira Condensed',Impact,sans-serif;font-weight:700;letter-spacing:.2px}
+.wrap{max-width:860px;margin:auto;padding-inline:max(4vw,16px)}
+/* top band */
+.band{position:relative;overflow:hidden;background:
+ radial-gradient(70% 120% at 85% -30%,rgb(56 214 255/.28),transparent 60%),
+ radial-gradient(60% 120% at 0% 120%,rgb(123 92 255/.30),transparent 65%),
+ linear-gradient(180deg,#0b1a55,#060d2e)}
+.band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgb(255 255 255/.035) 0 2px,transparent 2px 22px);pointer-events:none}
+.bar{position:relative;display:flex;align-items:baseline;gap:10px;padding-top:16px}
+.bar h1{margin:0;font:700 26px/1 'Saira Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.bar span{color:var(--mute);font-size:14px;font-weight:600}
+.hero{position:relative;padding:14px 0 18px}
+.bug{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;width:100%;border:1px solid rgb(255 255 255/.14);border-radius:16px;padding:14px 16px;text-align:left;
+ background:linear-gradient(135deg,rgb(255 255 255/.10),rgb(255 255 255/.03));backdrop-filter:blur(6px);box-shadow:0 10px 30px rgb(0 0 0/.35)}
+.bug .lab{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.bug .lab b{color:var(--acc);font-weight:700}
+.bug .side{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;line-height:1.2}
+.bug .side.r{flex-direction:row-reverse;text-align:right}
+.bug .side .bd{width:40px;height:40px;font-size:12px}
+.bug .mid{text-align:center}
+.bug .ko{font-size:40px;line-height:1}
+.bug .when{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-top:2px;white-space:nowrap}
+/* sticky date bar */
+.ctrl{position:sticky;top:0;z-index:5;background:rgb(6 13 46/.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.strip{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0}
+.strip::-webkit-scrollbar{display:none}
+.day{flex:0 0 50px;scroll-snap-align:center;border:0;background:none;border-radius:10px;padding:4px 0 5px;text-align:center;color:var(--mute);font-size:11px;font-weight:700;line-height:1.1}
+.day b{display:block;font-size:21px;line-height:1.05;color:var(--mute)}
+.day.has b{color:var(--ink)}
+.day .pips{display:flex;justify-content:center;gap:3px;height:5px;margin-top:2px}
+.day .pips i{width:5px;height:5px;border-radius:50%}
+.day.today:not(.sel){box-shadow:inset 0 0 0 1px var(--line)}
+.day.sel{background:linear-gradient(160deg,var(--acc),#2a7dff);color:#04112f}.day.sel b{color:#04112f}
+.day.sel .pips i{background:#04112f!important}
+/* filters (scroll away) */
+.filters{padding-top:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:10px}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;height:36px;padding:0 12px;border-radius:7px;font-weight:700;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
+.search{flex:1 1 160px;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:44px;color:var(--mute)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:16px Manrope,sans-serif;outline:none;height:100%}
+.search input::placeholder{color:var(--mute)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg2);border-radius:99px;height:36px;padding:0 13px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px;color:var(--mute)}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* list */
+main{padding-top:6px;padding-bottom:72px}
+.dhead{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px}
+.dhead h2{margin:0;font-size:28px;line-height:1;text-transform:uppercase;letter-spacing:.8px}
+.dhead span{color:var(--mute);font-size:14px;font-weight:600}
+.grp{background:linear-gradient(180deg,var(--panel),#0b1744);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;box-shadow:inset 3px 0 0 var(--c)}
+.gh i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.gh small{margin-left:auto;color:var(--mute);font-weight:600;font-size:13px}
+.fx{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:12px 16px;border-top:1px solid var(--line)}
+.gh+.fx,.event+.fx{border-top:0}
+.fx:hover{background:rgb(255 255 255/.04)}
+.t .k{display:block;font-size:24px;line-height:1}
+.t .s{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-top:3px;white-space:nowrap}
+.t .s.lv{color:var(--live)}
+.teams{display:grid;gap:7px}
+.team{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;line-height:1.2}
+.team.win{font-weight:800}.team.lose{color:var(--mute)}
+.team .nm{overflow-wrap:anywhere}
+.team .star{color:#ffd54a;font-size:13px}
+.team .g{margin-left:auto;font-size:22px;line-height:1;min-width:16px;text-align:right}
+.bd{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 10px/1 Manrope,sans-serif;background:var(--bc);color:var(--bt);box-shadow:inset 0 0 0 2px rgb(255 255 255/.3)}
+.tv{font-size:12px;font-weight:700;color:var(--mute);text-align:right;max-width:90px;line-height:1.25}
+.empty{background:var(--bg2);border:1px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.event{display:flex;gap:12px;padding:14px 16px;align-items:flex-start}
+.event b{display:block}.event span{color:var(--mute);font-size:14px}
+.foot{margin-top:28px;color:#b7c3ea;font-size:13px;text-shadow:0 1px 6px #040a26,0 0 2px #040a26}
+/* sheet */
+.sheet{position:fixed;inset:0;background:rgb(2 6 24/.7);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.card{background:var(--panel);width:min(560px,100%);border-radius:20px 20px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.card .top{background:radial-gradient(80% 140% at 50% -40%,rgb(56 214 255/.35),transparent 60%),linear-gradient(180deg,#112468,#0d1b4d);padding:18px 20px 22px;text-align:center}
+.card .cn{font-size:13px;font-weight:700;color:var(--acc);margin:0 0 12px}
+.card .mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.card .mu div{display:grid;justify-items:center;gap:6px;font-weight:700;line-height:1.2}
+.card .mu .bd{width:48px;height:48px;font-size:14px}
+.card .big{font-size:42px;line-height:1}
+.card .body{padding:18px 20px 24px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 18px}
+.card dt{color:var(--mute)}.card dd{margin:0;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{height:44px;border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:0 14px;font-weight:700;font-size:14px}
+.btn.on{background:var(--acc);color:#04112f;border-color:var(--acc)}
+.btn.close{margin-left:auto}
+@media(max-width:600px){.fx{grid-template-columns:50px minmax(0,1fr) auto;gap:10px;padding:11px 12px}.t .k{font-size:21px}.team{font-size:15px}.tv{max-width:58px;font-size:11px}
+ .bug{padding:12px;gap:8px}.bug .side{font-size:14px;gap:8px}.bug .side .bd{width:32px;height:32px;font-size:10px}.bug .ko{font-size:32px}.dhead h2{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.3}}.live-dot{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.35}}}
+
+/* night-sky background */
+html{background:#040a26}
+body{background:transparent}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.sky svg{width:100%;height:100%;display:block}
+.band{background:linear-gradient(180deg,rgb(6 14 52/.55),rgb(6 13 46/0))!important}
+.band::before{display:none}
+.grp{background:linear-gradient(180deg,rgb(14 28 82/.78),rgb(9 20 66/.78))!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.seg,.search,.chip:not([aria-pressed=true]),.empty{background:rgb(8 18 60/.7)!important;backdrop-filter:blur(6px)}
+.ctrl{background:rgb(4 10 38/.82)!important}
+@media(prefers-reduced-motion:no-preference){.sky .tw{animation:tw 4s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}.sky .ring{animation:glow 6s ease-in-out infinite alternate}@keyframes glow{to{opacity:.7}}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030822"/><stop offset=".45" stop-color="#081a5a"/><stop offset=".8" stop-color="#0a1f6e"/><stop offset="1" stop-color="#050c30"/></linearGradient>
+ <radialGradient id="g1" cx=".85" cy=".05" r=".6"><stop offset="0" stop-color="#2fb8ff" stop-opacity=".35"/><stop offset="1" stop-color="#2fb8ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="g2" cx=".5" cy=".78" r=".55"><stop offset="0" stop-color="#4a6bff" stop-opacity=".45"/><stop offset=".5" stop-color="#7b3dff" stop-opacity=".18"/><stop offset="1" stop-color="#7b3dff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#6d7bff"/><stop offset="1" stop-color="#ff5fd2"/></linearGradient>
+ <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3fb0" stop-opacity="0"/><stop offset="1" stop-color="#2a5bff" stop-opacity=".35"/></linearGradient>
+ <filter id="blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+</defs>
+<rect width="400" height="860" fill="url(#skyg)"/>
+<rect width="400" height="860" fill="url(#g1)"/>
+<rect width="400" height="860" fill="url(#g2)"/>
+<g id="stars" fill="#fff"></g>
+<g transform="translate(200 640)">
+ <g class="ring">
+  <ellipse rx="210" ry="62" fill="none" stroke="url(#neon)" stroke-width="16" opacity=".55" filter="url(#blur)"/>
+  <ellipse rx="210" ry="62" fill="none" stroke="url(#neon)" stroke-width="2.5"/>
+  <ellipse rx="170" ry="46" fill="none" stroke="url(#neon)" stroke-width="10" opacity=".35" filter="url(#blur)"/>
+  <ellipse rx="170" ry="46" fill="none" stroke="url(#neon)" stroke-width="1.4" opacity=".85"/>
+  <ellipse rx="118" ry="30" fill="#1fd17a" opacity=".22" filter="url(#blur)"/>
+  <ellipse rx="118" ry="30" fill="none" stroke="#bfefff" stroke-width="1" opacity=".55" filter="url(#soft)"/>
+ </g>
+ <g stroke="#7fd8ff" stroke-width="1.3" opacity=".5" filter="url(#soft)">
+  <line x1="-130" y1="-118" x2="-200" y2="-20"/><line x1="130" y1="-118" x2="200" y2="-20"/>
+  <line x1="-60" y1="-140" x2="-95" y2="-50"/><line x1="60" y1="-140" x2="95" y2="-50"/>
+ </g>
+ <g fill="#e9f8ff"><circle cx="-130" cy="-120" r="3"/><circle cx="130" cy="-120" r="3"/><circle cx="-60" cy="-142" r="2.4"/><circle cx="60" cy="-142" r="2.4"/></g>
+ <g fill="#bfe9ff" opacity=".35" filter="url(#blur)"><circle cx="-130" cy="-120" r="16"/><circle cx="130" cy="-120" r="16"/><circle cx="-60" cy="-142" r="12"/><circle cx="60" cy="-142" r="12"/></g>
+</g>
+<rect y="720" width="400" height="140" fill="url(#pitch)"/>
+<g fill="none" stroke="#9fdcff" stroke-width="1.2" opacity=".35">
+ <path d="M-40 860 L150 730 L250 730 L440 860"/><path d="M200 730 L200 860"/><ellipse cx="200" cy="800" rx="70" ry="22"/>
+</g>
+</svg></div>
+<header class="band">
+  <div class="wrap">
+    <div class="bar"><h1>Matchday</h1><span>Men's football · UK times</span></div>
+    <div class="hero" id="hero"></div>
+  </div>
+</header>
+<div class="ctrl"><div class="wrap"><div class="strip" id="strip" role="tablist" aria-label="Choose a date"></div></div></div>
+<div class="filters wrap">
+  <div class="tools">
+    <div class="seg" role="group" aria-label="View">
+      <button id="vDay" aria-pressed="true">Day</button>
+      <button id="vAll" aria-pressed="false">All upcoming</button>
+    </div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Find a team" autocomplete="off"></label>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+<main class="wrap">
+  <section id="list" aria-live="polite"></section>
+  <p class="foot">Fixtures as published on 30 Nov 2026 by the Premier League, UEFA and the EFL; all times UK. TV picks can still move kick-offs. Scores aren't fed live — a game shows as playing or played from the clock. Badges are club colours, not official crests.</p>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="card" id="card"></div></div>
+
+<script>
+{
+const COMPS={pl:{name:'Premier League',c:'var(--pl)'},ucl:{name:'Champions League',c:'var(--ucl)'},ch:{name:'Championship',c:'var(--ch)'},int:{name:'Internationals',c:'var(--int)'}};
+const ORDER=['pl','ucl','ch','int'];
+const RAW={
+pl:[
+['2026-12-01','20:00','Coventry City','Ipswich Town','Sky Sports'],
+['2026-12-02','19:30','Chelsea','Crystal Palace','Sky Sports'],['2026-12-02','19:30','Hull City','Nottingham Forest','Sky Sports'],
+['2026-12-02','19:30','Liverpool','Sunderland','Sky Sports'],['2026-12-02','19:30','Manchester City','Leeds United','Sky Sports'],
+['2026-12-02','20:15','AFC Bournemouth','Brighton','Sky Sports'],['2026-12-02','20:15','Aston Villa','Everton','Sky Sports'],
+['2026-12-02','20:15','Brentford','Arsenal','Sky Sports'],['2026-12-02','20:15','Newcastle United','Manchester United','Sky Sports'],
+['2026-12-03','20:00','Tottenham Hotspur','Fulham','Sky Sports'],
+['2026-12-05','12:30','Chelsea','Liverpool','TNT Sports'],['2026-12-05','15:00','Aston Villa','Crystal Palace'],
+['2026-12-05','15:00','AFC Bournemouth','Hull City'],['2026-12-05','15:00','Manchester United','Coventry City'],
+['2026-12-05','15:00','Leeds United','Ipswich Town'],['2026-12-05','17:30','Nottingham Forest','Brighton','Sky Sports'],
+['2026-12-05','20:00','Brentford','Manchester City','Sky Sports'],
+['2026-12-06','14:00','Everton','Fulham','Sky Sports'],['2026-12-06','14:00','Newcastle United','Sunderland','Sky Sports'],
+['2026-12-06','16:30','Tottenham Hotspur','Arsenal','Sky Sports'],
+['2026-12-12','15:00','Fulham','Brentford'],['2026-12-12','15:00','Ipswich Town','Newcastle United'],
+['2026-12-12','15:00','Liverpool','Leeds United'],['2026-12-12','17:30','Manchester City','Chelsea','Sky Sports'],
+['2026-12-13','14:00','Arsenal','AFC Bournemouth','Sky Sports'],['2026-12-13','14:00','Brighton','Everton','Sky Sports'],
+['2026-12-13','14:00','Sunderland','Nottingham Forest','Sky Sports'],['2026-12-13','16:30','Coventry City','Aston Villa','Sky Sports'],
+['2026-12-13','19:00','Crystal Palace','Manchester United','TNT Sports'],
+['2026-12-14','20:00','Hull City','Tottenham Hotspur','Sky Sports'],
+['2026-12-19','12:30','Brentford','Newcastle United','TNT Sports'],['2026-12-19','15:00','AFC Bournemouth','Coventry City'],
+['2026-12-19','15:00','Leeds United','Fulham'],['2026-12-19','15:00','Manchester City','Hull City'],
+['2026-12-19','15:00','Nottingham Forest','Everton'],['2026-12-19','17:30','Liverpool','Tottenham Hotspur','Sky Sports'],
+['2026-12-20','14:00','Brighton','Ipswich Town','Sky Sports'],['2026-12-20','14:00','Sunderland','Crystal Palace','Sky Sports'],
+['2026-12-20','16:30','Arsenal','Manchester United','Sky Sports'],
+['2026-12-21','20:00','Chelsea','Aston Villa','Sky Sports · may move to Sat 19 Dec']
+],
+ucl:[
+['2026-11-24','17:45','Bodø/Glimt','LASK','Matchday 5','1-0'],['2026-11-24','17:45','Galatasaray','Aston Villa','Matchday 5','1-0'],
+['2026-11-24','20:00','Arsenal','Borussia Dortmund','Matchday 5','1-1'],['2026-11-24','20:00','Como','AEK Athens','Matchday 5','1-0'],
+['2026-11-24','20:00','Feyenoord','Porto','Matchday 5','0-1'],['2026-11-24','20:00','Manchester City','Napoli','Matchday 5','2-2'],
+['2026-11-24','20:00','Leipzig','Lens','Matchday 5','3-1'],['2026-11-24','20:00','Real Madrid','PSV Eindhoven','Matchday 5','5-1'],
+['2026-11-24','20:00','Slovan Bratislava','Real Betis','Matchday 5','0-2'],
+['2026-11-25','20:00','Sabah','Barcelona','Matchday 5','1-4'],['2026-11-25','20:00','Slavia Praha','Villarreal','Matchday 5','0-1'],
+['2026-11-25','20:00','Atlético de Madrid','Viking','Matchday 5','2-0'],['2026-11-25','20:00','Club Brugge','Liverpool','Matchday 5','0-3'],
+['2026-11-25','20:00','Inter','Stuttgart','Matchday 5','2-0'],['2026-11-25','20:00','Shakhtar Donetsk','Fenerbahçe','Matchday 5','0-1'],
+['2026-11-25','20:00','Lille','Bayern München','Matchday 5','2-1'],['2026-11-25','20:00','Paris Saint-Germain','Roma','Matchday 5','2-2'],
+['2026-11-25','20:00','Sporting CP','Manchester United','Matchday 5','2-2'],
+['2026-12-08','17:45','Viking','Feyenoord','Matchday 6'],['2026-12-08','17:45','Villarreal','Sabah','Matchday 6'],
+['2026-12-08','20:00','AEK Athens','Galatasaray','Matchday 6'],['2026-12-08','20:00','Roma','Sporting CP','Matchday 6'],
+['2026-12-08','20:00','Aston Villa','Paris Saint-Germain','Matchday 6'],['2026-12-08','20:00','Barcelona','Manchester City','Matchday 6'],
+['2026-12-08','20:00','Bayern München','Slavia Praha','Matchday 6'],['2026-12-08','20:00','Manchester United','Leipzig','Matchday 6'],
+['2026-12-08','20:00','Napoli','Club Brugge','Matchday 6'],
+['2026-12-09','17:45','Real Betis','Como','Matchday 6'],['2026-12-09','17:45','Slovan Bratislava','Shakhtar Donetsk','Matchday 6'],
+['2026-12-09','20:00','Arsenal','Real Madrid','Matchday 6'],['2026-12-09','20:00','Borussia Dortmund','Inter','Matchday 6'],
+['2026-12-09','20:00','LASK','Fenerbahçe','Matchday 6'],['2026-12-09','20:00','Liverpool','Porto','Matchday 6'],
+['2026-12-09','20:00','Lens','Bodø/Glimt','Matchday 6'],['2026-12-09','20:00','PSV Eindhoven','Atlético de Madrid','Matchday 6'],
+['2026-12-09','20:00','Stuttgart','Lille','Matchday 6']
+],
+ch:[
+['2026-12-04','20:00','Sheffield United','West Ham United'],
+['2026-12-05','12:30','Watford','Millwall'],['2026-12-05','12:30','Middlesbrough','Derby County'],
+['2026-12-05','12:30','Bristol City','Swansea City'],['2026-12-05','12:30','Bolton Wanderers','Blackburn Rovers'],
+['2026-12-05','15:00','Wolverhampton Wanderers','Southampton'],['2026-12-05','15:00','Stoke City','Queens Park Rangers'],
+['2026-12-05','15:00','Portsmouth','West Bromwich Albion'],['2026-12-05','15:00','Norwich City','Wrexham'],
+['2026-12-05','15:00','Charlton Athletic','Birmingham City'],['2026-12-05','15:00','Cardiff City','Lincoln City'],
+['2026-12-06','12:00','Burnley','Preston North End'],
+['2026-12-08','19:45','Wrexham','Charlton Athletic'],['2026-12-08','19:45','West Bromwich Albion','Cardiff City'],
+['2026-12-08','19:45','Swansea City','Bolton Wanderers'],['2026-12-08','19:45','Queens Park Rangers','Wolverhampton Wanderers'],
+['2026-12-08','19:45','Millwall','Sheffield United'],['2026-12-08','19:45','Blackburn Rovers','Norwich City'],
+['2026-12-08','20:00','West Ham United','Middlesbrough'],['2026-12-08','20:00','Birmingham City','Watford'],
+['2026-12-09','19:45','Preston North End','Portsmouth'],['2026-12-09','19:45','Lincoln City','Stoke City'],
+['2026-12-09','19:45','Derby County','Bristol City'],['2026-12-09','20:00','Southampton','Burnley'],
+['2026-12-11','20:00','Bolton Wanderers','Wrexham'],
+['2026-12-12','12:30','Stoke City','West Bromwich Albion'],['2026-12-12','12:30','Queens Park Rangers','Watford'],
+['2026-12-12','12:30','Preston North End','Middlesbrough'],['2026-12-12','15:00','Wolverhampton Wanderers','Millwall'],
+['2026-12-12','15:00','West Ham United','Bristol City'],['2026-12-12','15:00','Sheffield United','Burnley'],
+['2026-12-12','15:00','Portsmouth','Birmingham City'],['2026-12-12','15:00','Charlton Athletic','Swansea City'],
+['2026-12-12','15:00','Cardiff City','Southampton'],['2026-12-12','15:00','Blackburn Rovers','Derby County'],
+['2026-12-13','14:00','Lincoln City','Norwich City']
+]};
+
+const EVENTS=[['2026-12-06','Euro 2028 qualifying draw','Groups for qualifying are drawn; the first games are in the 22–30 March 2027 window.']];
+const NEXT_INT='No men’s senior internationals until the March 2027 window (22–30 Mar): Nations League quarter-finals and the first Euro 2028 qualifiers.';
+const FIRST='2026-11-24',LAST='2026-12-21';
+// club colours: [background, code, dark text?]
+const CLUB={'Arsenal':['#EF0107','ARS'],'Aston Villa':['#670E36','AVL'],'AFC Bournemouth':['#DA291C','BOU'],'Brentford':['#E30613','BRE'],'Brighton':['#0057B8','BHA'],'Chelsea':['#034694','CHE'],'Coventry City':['#6CABDD','COV',1],'Crystal Palace':['#1B458F','CRY'],'Everton':['#003399','EVE'],'Fulham':['#1a1a1a','FUL'],'Hull City':['#F5A12D','HUL',1],'Ipswich Town':['#0044A9','IPS'],'Leeds United':['#1D428A','LEE'],'Liverpool':['#C8102E','LIV'],'Manchester City':['#6CABDD','MCI',1],'Manchester United':['#DA291C','MUN'],'Newcastle United':['#241F20','NEW'],'Nottingham Forest':['#DD0000','NFO'],'Sunderland':['#EB172B','SUN'],'Tottenham Hotspur':['#132257','TOT'],
+'Sheffield United':['#EE2737','SHU'],'West Ham United':['#7A263A','WHU'],'Watford':['#FBEE23','WAT',1],'Millwall':['#001D5E','MIL'],'Middlesbrough':['#E11B22','MID'],'Derby County':['#1a1a1a','DER'],'Bristol City':['#E21A23','BRC'],'Swansea City':['#2b2b2b','SWA'],'Bolton Wanderers':['#263C7E','BOL'],'Blackburn Rovers':['#009EE0','BLB'],'Wolverhampton Wanderers':['#FDB913','WOL',1],'Southampton':['#D71920','SOU'],'Stoke City':['#E03A3E','STK'],'Queens Park Rangers':['#1D5BA4','QPR'],'Portsmouth':['#001489','POR'],'West Bromwich Albion':['#122F67','WBA'],'Norwich City':['#00A650','NOR'],'Wrexham':['#D2232A','WRE'],'Charlton Athletic':['#D4021D','CHA'],'Birmingham City':['#1A3E8C','BIR'],'Cardiff City':['#0070B5','CAR'],'Lincoln City':['#E21B23','LIN'],'Burnley':['#6C1D45','BUR'],'Preston North End':['#0B1F48','PNE'],
+'Bodø/Glimt':['#FFD400','BOD',1],'LASK':['#1a1a1a','LAS'],'Galatasaray':['#A90432','GAL'],'Borussia Dortmund':['#FDE100','BVB',1],'Como':['#1C3F94','COM'],'AEK Athens':['#FFD700','AEK',1],'Feyenoord':['#E30613','FEY'],'Porto':['#00428C','FCP'],'Napoli':['#12A0D7','NAP'],'Leipzig':['#DD0741','RBL'],'Lens':['#EC1C24','RCL'],'Real Madrid':['#00529F','RMA'],'PSV Eindhoven':['#ED1C24','PSV'],'Slovan Bratislava':['#4FA3DC','SLO'],'Real Betis':['#00954C','BET'],'Sabah':['#0B2D6B','SAB'],'Barcelona':['#A50044','BAR'],'Slavia Praha':['#C8102E','SLA'],'Villarreal':['#FFE667','VIL',1],'Atlético de Madrid':['#CB3524','ATM'],'Viking':['#002F6C','VIK'],'Club Brugge':['#005BA9','BRU'],'Inter':['#0068A8','INT'],'Stuttgart':['#E32219','VFB'],'Shakhtar Donetsk':['#F58220','SHA',1],'Fenerbahçe':['#002D72','FEN'],'Lille':['#E01E13','LIL'],'Bayern München':['#DC052D','FCB'],'Paris Saint-Germain':['#004170','PSG'],'Roma':['#8E1F2F','ROM'],'Sporting CP':['#008057','SCP']};
+
+const fixtures=[];
+for(const k of ORDER) for(const r of RAW[k]||[]) fixtures.push({comp:k,d:r[0],t:r[1],h:r[2],a:r[3],info:r[4]||'',score:r[5]||'',id:k+r[0]+r[2]});
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],LDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const koDate=f=>new Date(f.d+'T'+f.t+':00');
+const tvShort=s=>s.replace(' · may move to Sat 19 Dec','*');
+
+const todayISO=iso(new Date());
+const dates=[];for(let d=parse(FIRST);iso(d)<=LAST;d.setDate(d.getDate()+1))dates.push(iso(d));
+let sel=dates.includes(todayISO)?todayISO:(todayISO<FIRST?FIRST:LAST);
+let comp=store.get('md-comp','all'),view=store.get('md-view','day'),q='';
+let favs=new Set(store.get('md-favs',[]));
+if(!['all','pl','ucl','ch','int','fav'].includes(comp))comp='all';
+
+const $=id=>document.getElementById(id);
+const strip=$('strip'),list=$('list'),chips=$('chips'),hero=$('hero');
+
+function badge(n){const c=CLUB[n]||['#556','?'];const code=c[1]==='?'?n.slice(0,3).toUpperCase():c[1];
+  return `<span class="bd" style="--bc:${c[0]};--bt:${c[2]?'#111':'#fff'}" aria-hidden="true">${esc(code)}</span>`}
+function status(f){
+  if(f.score)return{cls:'',txt:'FT'};
+  const m=(Date.now()-koDate(f))/60000;
+  if(m<0)return null;if(m<115)return{cls:'lv',txt:'● Live'};return{cls:'',txt:'Played'};
+}
+function dayLabel(d){const x=parse(d);if(d===todayISO)return'Today';const t=parse(todayISO);t.setDate(t.getDate()+1);if(d===iso(t))return'Tomorrow';return LDAYS[x.getDay()]}
+function shortDate(d){const x=parse(d);return `${x.getDate()} ${MON[x.getMonth()]}`}
+function longDate(d){const x=parse(d);return `${LDAYS[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}`}
+function countdown(ms){const m=Math.round(ms/60000);if(m<60)return`in ${m} min`;const h=Math.floor(m/60);if(h<24)return`in ${h}h ${m%60}m`;const d=Math.floor(h/24);return`in ${d} day${d>1?'s':''}${h%24?' '+h%24+'h':''}`}
+
+function drawHero(){
+  const now=Date.now();
+  const up=fixtures.filter(f=>!f.score&&koDate(f)-now>-115*60000).sort((a,b)=>koDate(a)-koDate(b));
+  const mine=up.filter(f=>favs.has(f.h)||favs.has(f.a));
+  const f=mine[0]||up[0];
+  if(!f){hero.innerHTML='<p style="margin:0;color:var(--mute)">No more fixtures loaded</p>';return}
+  const live=koDate(f)<=now;
+  const lbl=dayLabel(f.d),when=(lbl==='Today'||lbl==='Tomorrow')?lbl:longDate(f.d).replace(/^(\w{3})\w*/,'$1');
+  const right=live?'<span class="live-dot" style="color:var(--live)">● Live now</span>':esc(countdown(koDate(f)-now));
+  hero.innerHTML=`<button class="bug" data-id="${esc(f.id)}" aria-label="Open ${esc(f.h)} versus ${esc(f.a)}">
+    <span class="lab"><span>${mine[0]?'Your next match':'Next kick-off'} · <b>${esc(COMPS[f.comp].name)}</b></span><span>${right}</span></span>
+    <span class="side">${badge(f.h)}<span>${esc(f.h)}</span></span>
+    <span class="mid"><span class="ko num">${esc(f.t)}</span><span class="when">${esc(when)}${f.info&&f.comp==='pl'?' · '+esc(tvShort(f.info)):''}</span></span>
+    <span class="side r">${badge(f.a)}<span>${esc(f.a)}</span></span></button>`;
+}
+function drawStrip(){
+  strip.innerHTML=dates.map(d=>{const x=parse(d);const cs=ORDER.filter(k=>fixtures.some(f=>f.d===d&&f.comp===k)||(k==='int'&&EVENTS.some(e=>e[0]===d)));
+    return `<button class="day${cs.length?' has':''}${d===sel&&view==='day'?' sel':''}${d===todayISO?' today':''}" role="tab" aria-selected="${d===sel}" data-d="${d}" aria-label="${longDate(d)}">${d===todayISO?'Today':DAYS[x.getDay()]}<b class="num">${x.getDate()}</b><span class="pips">${cs.map(k=>`<i style="background:${COMPS[k].c}"></i>`).join('')}</span></button>`}).join('');
+  const s=strip.querySelector('.sel');if(s)s.scrollIntoView({inline:'center',block:'nearest'});
+}
+function drawChips(){
+  const opts=[['all','All',''],...ORDER.map(k=>[k,COMPS[k].name,COMPS[k].c]),['fav','★ My teams'+(favs.size?` (${favs.size})`:''),'']];
+  chips.innerHTML=opts.map(([k,n,c])=>`<button class="chip" data-c="${k}" aria-pressed="${comp===k}">${c?`<i style="background:${c}"></i>`:''}${esc(n)}</button>`).join('');
+  $('vDay').setAttribute('aria-pressed',view==='day');$('vAll').setAttribute('aria-pressed',view==='all');
+}
+function row(f){
+  const st=status(f);let gh='',ga='',wh='',wa='';
+  if(f.score){const[a,b]=f.score.split('-').map(Number);gh=a;ga=b;if(a>b){wh='win';wa='lose'}else if(b>a){wh='lose';wa='win'}}
+  const tm=(n,g,w)=>`<span class="team ${w}">${badge(n)}<span class="nm">${esc(n)}</span>${favs.has(n)?'<span class="star" aria-label="starred">★</span>':''}${g!==''?`<span class="g num">${g}</span>`:''}</span>`;
+  return `<button class="fx" data-id="${esc(f.id)}" aria-label="${esc(f.h)} v ${esc(f.a)}, ${f.score?'full time '+esc(f.score):esc(f.t)}">
+    <span class="t"><span class="k num">${f.score?'FT':esc(f.t)}</span>${st&&!f.score?`<span class="s ${st.cls}">${st.txt}</span>`:''}</span>
+    <span class="teams">${tm(f.h,gh,wh)}${tm(f.a,ga,wa)}</span>
+    <span class="tv">${f.comp==='pl'&&f.info?esc(tvShort(f.info)):''}</span></button>`;
+}
+function groups(fs,d){
+  let h='';
+  for(const k of ORDER){
+    const g=fs.filter(f=>f.comp===k);
+    const ev=(k==='int'&&(comp==='all'||comp==='int')&&!q.trim())?EVENTS.filter(e=>e[0]===d):[];
+    if(!g.length&&!ev.length)continue;
+    const sub=g[0]&&k!=='pl'?g[0].info:(k==='pl'?'':'');
+    h+=`<div class="grp" style="--c:${COMPS[k].c}"><div class="gh"><i></i>${esc(COMPS[k].name)}<small>${esc(sub)}</small></div>
+      ${ev.map(e=>`<div class="event">${badge('Euro 2028')}<div><b>${esc(e[1])}</b><span>${esc(e[2])}</span></div></div>`).join('')}${g.map(row).join('')}</div>`;
+  }
+  return h;
+}
+function filtered(){
+  const term=q.trim().toLowerCase();
+  return fixtures.filter(f=>(comp==='all'||(comp==='fav'?(favs.has(f.h)||favs.has(f.a)):f.comp===comp))&&(!term||(f.h+' '+f.a).toLowerCase().includes(term)))
+    .sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t)||a.h.localeCompare(b.h));
+}
+function empty(t,s){return `<div class="empty"><b>${t}</b>${s}</div>`}
+function draw(){
+  const fs=filtered();let html='';
+  if(comp==='fav'&&!favs.size){list.innerHTML=empty('Star your teams','Tap any fixture, then tap ☆ next to a team. Their games collect here and the next one goes in the header.');return}
+  if(view==='day'){
+    html=`<div class="dhead"><h2 class="num">${esc(dayLabel(sel))}</h2><span>${esc(dayLabel(sel)===LDAYS[parse(sel).getDay()]?shortDate(sel):longDate(sel))}</span></div>`;
+    const g=groups(fs.filter(f=>f.d===sel),sel);
+    if(g)html+=g;
+    else if(comp==='int')html+='';
+    else if(q.trim())html+=empty(`Nothing for “${esc(q)}” on this day`,'Switch to All upcoming to see every game for that team.');
+    else if(sel<todayISO)html+=empty('No results stored for this date','Only Champions League scores from before today are included.');
+    else html+=empty('No games in these competitions today','The coloured dots on the dates show which days have fixtures.');
+  }else{
+    const up=fs.filter(f=>f.d>=todayISO);
+    const days=[...new Set([...up.map(f=>f.d),...((comp==='all'||comp==='int')&&!q.trim()?EVENTS.map(e=>e[0]).filter(d=>d>=todayISO):[])])].sort();
+    for(const d of days)html+=`<div class="dhead"><h2 class="num">${esc(dayLabel(d))}</h2><span>${esc(dayLabel(d)===LDAYS[parse(d).getDay()]?shortDate(d):longDate(d))}</span></div>`+groups(up.filter(f=>f.d===d),d);
+    if(!days.length&&comp!=='int')html=empty(q.trim()?`No upcoming games for “${esc(q)}”`:'Nothing upcoming','Check the spelling, or try another competition.');
+  }
+  if(comp==='int')html+=`<div class="grp" style="--c:var(--int);margin-top:12px"><div class="gh"><i></i>Next international window</div><div class="event"><div><span>${esc(NEXT_INT)}</span></div></div></div>`;
+  list.innerHTML=html;
+}
+function render(){drawHero();drawStrip();drawChips();draw()}
+
+const sheet=$('sheet'),cardEl=$('card');let openF=null,lastFocus=null;
+function openSheet(f){
+  openF=f;const st=status(f);const[sh,sa]=f.score?f.score.split('-'):['',''];
+  const fb=t=>`<button class="btn${favs.has(t)?' on':''}" data-fav="${esc(t)}">${favs.has(t)?'★':'☆'} ${esc(t)}</button>`;
+  cardEl.innerHTML=`<div class="top"><p class="cn">${esc(COMPS[f.comp].name)}${f.info&&f.comp!=='pl'?' · '+esc(f.info):''}</p>
+   <div class="mu"><div>${badge(f.h)}<span>${esc(f.h)}</span></div><span class="big num" id="shTitle" aria-label="${esc(f.h)} v ${esc(f.a)}">${f.score?esc(sh+' – '+sa):esc(f.t)}</span><div>${badge(f.a)}<span>${esc(f.a)}</span></div></div></div>
+   <div class="body"><dl><dt>Date</dt><dd>${esc(longDate(f.d))}</dd><dt>Kick-off</dt><dd>${esc(f.t)} UK</dd>
+   ${f.comp==='pl'?`<dt>On TV</dt><dd>${esc(f.info||'Not selected for UK TV (3pm blackout)')}</dd>`:''}
+   <dt>Status</dt><dd>${st?esc(st.txt==='FT'?'Full time':st.txt.replace('● ','')):esc(countdown(koDate(f)-Date.now()).replace('in ','Kicks off in '))}</dd></dl>
+   <div class="row">${fb(f.h)}${fb(f.a)}<button class="btn close" id="close">Close</button></div></div>`;
+  if(!sheet.classList.contains('on'))lastFocus=document.activeElement;
+  sheet.classList.add('on');$('close').focus();
+}
+function closeSheet(){sheet.classList.remove('on');openF=null;if(lastFocus)lastFocus.focus()}
+const byId=id=>fixtures.find(x=>x.id===id);
+
+strip.addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=b.dataset.d;view='day';store.set('md-view',view);render()}});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){comp=b.dataset.c;store.set('md-comp',comp);render()}});
+list.addEventListener('click',e=>{const b=e.target.closest('.fx');if(b&&byId(b.dataset.id))openSheet(byId(b.dataset.id))});
+hero.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&byId(b.dataset.id))openSheet(byId(b.dataset.id))});
+sheet.addEventListener('click',e=>{
+  if(e.target===sheet||e.target.id==='close')return closeSheet();
+  const b=e.target.closest('[data-fav]');if(!b)return;
+  const t=b.dataset.fav;favs.has(t)?favs.delete(t):favs.add(t);store.set('md-favs',[...favs]);
+  render();openSheet(openF);
+});
+$('vDay').onclick=()=>{view='day';store.set('md-view',view);render()};
+$('vAll').onclick=()=>{view='all';store.set('md-view',view);render()};
+$('q').addEventListener('input',e=>{q=e.target.value;if(q.trim()&&view==='day'&&!filtered().some(f=>f.d===sel)){view='all'}draw();drawChips()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&sheet.classList.contains('on'))return closeSheet();
+  if(sheet.classList.contains('on')||e.target.tagName==='INPUT')return;
+  const i=dates.indexOf(sel);
+  if(e.key==='ArrowLeft'&&i>0){sel=dates[i-1];view='day';render()}
+  if(e.key==='ArrowRight'&&i<dates.length-1){sel=dates[i+1];view='day';render()}
+});
+setInterval(()=>{drawHero();draw()},60000);
+{const g=document.getElementById('stars');let x=7,h='';const r=()=>(x=(x*16807)%2147483647)/2147483647;
+for(let i=0;i<140;i++){const cy=r()*560,o=(.25+r()*.75)*(1-cy/700);h+=`<circle cx="${(r()*400).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r()<.08?1.4:.4+r()*.7).toFixed(2)}" opacity="${o.toFixed(2)}"${r()<.25?' class="tw" style="animation-delay:'+(r()*4).toFixed(1)+'s"':''}/>`}
+if(g)g.innerHTML=h}
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
