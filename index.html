@@ -170,6 +170,25 @@ body.v-whu .chips{display:none}
 .res .W{background:#1aa86a}.res .D{background:#6b7393}.res .L{background:#d23c4f}
 .ko2{font-size:22px;line-height:1;text-align:right}
 .fx.whu-game{box-shadow:inset 3px 0 0 #7a263a}
+
+/* England tab */
+.seg{flex-wrap:wrap}
+.seg button.eng[aria-pressed=true]{background:#fff;color:#0b1a55}
+.seg button .flag{display:inline-block;width:16px;height:11px;vertical-align:-1px;margin-right:5px;border-radius:2px;background:linear-gradient(#fff,#fff);position:relative;box-shadow:0 0 0 1px rgb(0 0 0/.25);
+ background:linear-gradient(90deg,transparent 6.5px,#ce1124 6.5px 9.5px,transparent 9.5px),linear-gradient(transparent 4px,#ce1124 4px 7px,transparent 7px),#fff}
+body.v-eng .chips{display:none}
+.eng-hero{position:relative;overflow:hidden;border-radius:18px;padding:18px;margin:6px 0 14px;border:1px solid rgb(255 255 255/.14);color:#fff;
+ background:radial-gradient(80% 120% at 100% 0%,rgb(206 17 36/.45),transparent 55%),linear-gradient(150deg,#13286e,#0a1640 70%);box-shadow:0 14px 34px rgb(0 0 0/.4)}
+.eng-hero::before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:
+ linear-gradient(90deg,transparent 78px,rgb(255 255 255/.10) 78px 102px,transparent 102px),linear-gradient(transparent 78px,rgb(255 255 255/.10) 78px 102px,transparent 102px);transform:rotate(12deg)}
+.eng-hero .lab{position:relative;font-size:12px;font-weight:800;color:#ff8a98;letter-spacing:.4px}
+.eng-hero h2{position:relative;margin:6px 0 2px;font-size:clamp(30px,8vw,42px);line-height:1;text-transform:uppercase;letter-spacing:.6px}
+.eng-hero .sub{position:relative;color:#c9d4ff;font-size:14px;font-weight:600}
+.cdown{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.cdown div{background:rgb(0 0 0/.25);border:1px solid rgb(255 255 255/.08);border-radius:12px;padding:8px 6px;text-align:center}
+.cdown b{display:block;font-size:30px;line-height:1}.cdown span{font-size:11px;font-weight:700;color:#c9d4ff}
+.eng-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.eng-meta span{font-size:13px;font-weight:700;background:rgb(255 255 255/.1);border-radius:99px;padding:5px 11px}
 </style>
 </head>
 <body>
@@ -219,8 +238,9 @@ body.v-whu .chips{display:none}
   <div class="tools">
     <div class="seg" role="group" aria-label="View">
       <button id="vDay" aria-pressed="true">Day</button>
-      <button id="vAll" aria-pressed="false">All upcoming</button>
+      <button id="vAll" aria-pressed="false">Upcoming</button>
       <button id="vWhu" class="whu" aria-pressed="false">⚒ West Ham</button>
+      <button id="vEng" class="eng" aria-pressed="false"><span class="flag" aria-hidden="true"></span>England</button>
     </div>
     <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Find any team" autocomplete="off"></label>
   </div>
@@ -317,12 +337,19 @@ const WHU=[
 ['2026-12-12','15:00','Bristol City','H'],['2026-12-19','12:30','Birmingham City','A'],
 ['2026-12-26','15:00','Norwich City','H'],['2026-12-29','20:15','Southampton','A'],
 ['2027-01-01','15:00','Bristol City','A']];
+// England men: [date or month label, opponent, H/A/N, score (England first), competition, iso date for sorting]
+const ENG_NEXT=[
+ {d:'2027-03-27',t:'17:00',h:'Norway',a:'England',venue:'Norway (away)',comp:'Nations League quarter-final, 1st leg',tv:'ITV1 · ITVX'},
+ {d:'2027-03-30',t:'19:45',h:'England',a:'Norway',venue:'Wembley Stadium',comp:'Nations League quarter-final, 2nd leg',tv:'ITV1 · ITVX'}];
+const ENG_RES=[
+ ['15 Nov','Spain','A','3-2'],['12 Nov','Croatia','H','2-1'],['Oct','Czechia','H','3-0'],
+ ['Oct','Croatia','A','7-0'],['Sep','Czechia','A','2-0'],['Sep','Spain','H','2-3']];
 const WHU_STATS={played:18,pts:27,manager:'Scott Parker'};
 const EVENTS=[['2026-12-06','Euro 2028 qualifying draw','Groups for qualifying are drawn; the first games are in the 22–30 March 2027 window.']];
 const NEXT_INT='No men’s senior internationals until the March 2027 window (22–30 Mar): Nations League quarter-finals and the first Euro 2028 qualifiers.';
 const FIRST='2026-11-24',LAST='2026-12-21';
 // club colours: [background, code, dark text?]
-const CLUB={'Arsenal':['#EF0107','ARS'],'Aston Villa':['#670E36','AVL'],'AFC Bournemouth':['#DA291C','BOU'],'Brentford':['#E30613','BRE'],'Brighton':['#0057B8','BHA'],'Chelsea':['#034694','CHE'],'Coventry City':['#6CABDD','COV',1],'Crystal Palace':['#1B458F','CRY'],'Everton':['#003399','EVE'],'Fulham':['#1a1a1a','FUL'],'Hull City':['#F5A12D','HUL',1],'Ipswich Town':['#0044A9','IPS'],'Leeds United':['#1D428A','LEE'],'Liverpool':['#C8102E','LIV'],'Manchester City':['#6CABDD','MCI',1],'Manchester United':['#DA291C','MUN'],'Newcastle United':['#241F20','NEW'],'Nottingham Forest':['#DD0000','NFO'],'Sunderland':['#EB172B','SUN'],'Tottenham Hotspur':['#132257','TOT'],
+const CLUB={'England':['#ffffff','ENG',1],'Norway':['#BA0C2F','NOR'],'Spain':['#AA151B','ESP'],'Croatia':['#171796','CRO'],'Czechia':['#D7141A','CZE'],'Arsenal':['#EF0107','ARS'],'Aston Villa':['#670E36','AVL'],'AFC Bournemouth':['#DA291C','BOU'],'Brentford':['#E30613','BRE'],'Brighton':['#0057B8','BHA'],'Chelsea':['#034694','CHE'],'Coventry City':['#6CABDD','COV',1],'Crystal Palace':['#1B458F','CRY'],'Everton':['#003399','EVE'],'Fulham':['#1a1a1a','FUL'],'Hull City':['#F5A12D','HUL',1],'Ipswich Town':['#0044A9','IPS'],'Leeds United':['#1D428A','LEE'],'Liverpool':['#C8102E','LIV'],'Manchester City':['#6CABDD','MCI',1],'Manchester United':['#DA291C','MUN'],'Newcastle United':['#241F20','NEW'],'Nottingham Forest':['#DD0000','NFO'],'Sunderland':['#EB172B','SUN'],'Tottenham Hotspur':['#132257','TOT'],
 'Sheffield United':['#EE2737','SHU'],'West Ham United':['#7A263A','WHU'],'Watford':['#FBEE23','WAT',1],'Millwall':['#001D5E','MIL'],'Middlesbrough':['#E11B22','MID'],'Derby County':['#1a1a1a','DER'],'Bristol City':['#E21A23','BRC'],'Swansea City':['#2b2b2b','SWA'],'Bolton Wanderers':['#263C7E','BOL'],'Blackburn Rovers':['#009EE0','BLB'],'Wolverhampton Wanderers':['#FDB913','WOL',1],'Southampton':['#D71920','SOU'],'Stoke City':['#E03A3E','STK'],'Queens Park Rangers':['#1D5BA4','QPR'],'Portsmouth':['#001489','POR'],'West Bromwich Albion':['#122F67','WBA'],'Norwich City':['#00A650','NOR'],'Wrexham':['#D2232A','WRE'],'Charlton Athletic':['#D4021D','CHA'],'Birmingham City':['#1A3E8C','BIR'],'Cardiff City':['#0070B5','CAR'],'Lincoln City':['#E21B23','LIN'],'Burnley':['#6C1D45','BUR'],'Preston North End':['#0B1F48','PNE'],
 'Bodø/Glimt':['#FFD400','BOD',1],'LASK':['#1a1a1a','LAS'],'Galatasaray':['#A90432','GAL'],'Borussia Dortmund':['#FDE100','BVB',1],'Como':['#1C3F94','COM'],'AEK Athens':['#FFD700','AEK',1],'Feyenoord':['#E30613','FEY'],'Porto':['#00428C','FCP'],'Napoli':['#12A0D7','NAP'],'Leipzig':['#DD0741','RBL'],'Lens':['#EC1C24','RCL'],'Real Madrid':['#00529F','RMA'],'PSV Eindhoven':['#ED1C24','PSV'],'Slovan Bratislava':['#4FA3DC','SLO'],'Real Betis':['#00954C','BET'],'Sabah':['#0B2D6B','SAB'],'Barcelona':['#A50044','BAR'],'Slavia Praha':['#C8102E','SLA'],'Villarreal':['#FFE667','VIL',1],'Atlético de Madrid':['#CB3524','ATM'],'Viking':['#002F6C','VIK'],'Club Brugge':['#005BA9','BRU'],'Inter':['#0068A8','INT'],'Stuttgart':['#E32219','VFB'],'Shakhtar Donetsk':['#F58220','SHA',1],'Fenerbahçe':['#002D72','FEN'],'Lille':['#E01E13','LIL'],'Bayern München':['#DC052D','FCB'],'Paris Saint-Germain':['#004170','PSG'],'Roma':['#8E1F2F','ROM'],'Sporting CP':['#008057','SCP']};
 
@@ -342,7 +369,7 @@ const dates=[];for(let d=parse(FIRST);iso(d)<=LAST;d.setDate(d.getDate()+1))date
 let sel=dates.includes(todayISO)?todayISO:(todayISO<FIRST?FIRST:LAST);
 let comp=store.get('md-comp','all'),view=store.get('md-view','day'),q='';
 let favs=new Set(store.get('md-favs',['West Ham United']));
-if(!['all','pl','ucl','ch','int','fav'].includes(comp))comp='all';if(!['day','all','whu'].includes(view))view='day';
+if(!['all','pl','ucl','ch','int','fav'].includes(comp))comp='all';if(!['day','all','whu','eng'].includes(view))view='day';
 
 const $=id=>document.getElementById(id);
 const strip=$('strip'),list=$('list'),chips=$('chips'),hero=$('hero');
@@ -382,7 +409,7 @@ function drawStrip(){
 function drawChips(){
   const opts=[['all','All',''],...ORDER.map(k=>[k,COMPS[k].name,COMPS[k].c]),['fav','★ My teams'+(favs.size?` (${favs.size})`:''),'']];
   chips.innerHTML=opts.map(([k,n,c])=>`<button class="chip" data-c="${k}" aria-pressed="${comp===k}">${c?`<i style="background:${c}"></i>`:''}${esc(n)}</button>`).join('');
-  $('vDay').setAttribute('aria-pressed',view==='day');$('vAll').setAttribute('aria-pressed',view==='all');$('vWhu').setAttribute('aria-pressed',view==='whu');document.body.classList.toggle('v-whu',view==='whu');
+  $('vDay').setAttribute('aria-pressed',view==='day');$('vAll').setAttribute('aria-pressed',view==='all');$('vWhu').setAttribute('aria-pressed',view==='whu');$('vEng').setAttribute('aria-pressed',view==='eng');document.body.classList.toggle('v-whu',view==='whu');document.body.classList.toggle('v-eng',view==='eng');
 }
 function row(f){
   const st=status(f);let gh='',ga='',wh='',wa='';
@@ -432,7 +459,29 @@ function drawWhu(){
   h+=`<div class="grp" style="--c:#7a263a"><div class="gh"><i></i>Recent results<small>West Ham score first</small></div>${res.slice().reverse().map(g=>`<div class="wrow">${dd(g.d)}${line(g)}<span class="res num"><i class="${out(g)}">${out(g)}</i>${esc(g.score.replace('-','–'))}</span></div>`).join('')}</div>`;
   list.innerHTML=h;
 }
+function drawEng(){
+  const now=Date.now();
+  const up=ENG_NEXT.filter(g=>new Date(g.d+'T'+g.t+':00')-now>-115*60000);
+  const nx=up[0];let h='';
+  const ld=d=>{const x=parse(d);return `${LDAYS[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]} ${x.getFullYear()}`};
+  if(nx){
+    const ms=Math.max(0,new Date(nx.d+'T'+nx.t+':00')-now);const D=Math.floor(ms/864e5),H=Math.floor(ms/36e5)%24,M=Math.floor(ms/6e4)%60;
+    h+=`<div class="eng-hero"><div class="lab">ENGLAND'S NEXT MATCH · ${esc(nx.comp.toUpperCase())}</div>
+      <h2 class="num">${esc(nx.h)} v ${esc(nx.a)}</h2>
+      <div class="sub">${esc(ld(nx.d))} · ${esc(nx.t)} UK · ${esc(nx.venue)}</div>
+      <div class="cdown"><div><b class="num">${Math.floor(D/7)}</b><span>weeks</span></div><div><b class="num">${D%7}</b><span>days</span></div><div><b class="num">${H}</b><span>hours</span></div><div><b class="num">${M}</b><span>mins</span></div></div>
+      <div class="eng-meta"><span>TV: ${esc(nx.tv)}</span><span>Manager: Thomas Tuchel</span><span>Group A3 winners</span></div></div>`;
+  }else h+=empty('No England fixture loaded','Ask for an update once the next squad is announced.');
+  const dd=d=>{const x=parse(d);return `<span class="dt">${DAYS[x.getDay()]}<b class="num">${x.getDate()} ${MON[x.getMonth()]}</b></span>`};
+  h+=`<div class="grp" style="--c:#ce1124"><div class="gh"><i></i>Fixtures<small>UK times</small></div>${up.map(g=>`<div class="wrow">${dd(g.d)}<span class="op">${badge(g.h===`England`?g.a:g.h)}<span>${g.h==='England'?'Norway <em>H</em>':'Norway <em>A</em>'}<br><small style="color:var(--mute);font-size:12px">${esc(g.comp)}</small></span></span><span class="ko2 num">${esc(g.t)}</span></div>`).join('')}
+    <div class="event"><div><b>What comes next</b><span>Win the tie and England reach the Nations League Finals, 9–13 June 2027. The Euro 2028 qualifying draw is on 6 December 2026.</span></div></div></div>`;
+  const out=sc=>{const[a,b]=sc.split('-').map(Number);return a>b?'W':a<b?'L':'D'};
+  h+=`<div class="grp" style="--c:#fff"><div class="gh"><i></i>Nations League group A3<small>England score first</small></div>${ENG_RES.map(r=>`<div class="wrow"><span class="dt"><b class="num">${esc(r[0])}</b>2026</span><span class="op">${badge(r[1])}<span>${esc(r[1])} <em>${r[2]}</em></span></span><span class="res num"><i class="${out(r[3])}">${out(r[3])}</i>${esc(r[3].replace('-','–'))}</span></div>`).join('')}
+    <div class="event"><span>Won 5, lost 1 · 15 points · topped the group on goal difference.</span></div></div>`;
+  list.innerHTML=h;
+}
 function draw(){
+  if(view==='eng')return drawEng();
   if(view==='whu')return drawWhu();
   const fs=filtered();let html='';
   if(comp==='fav'&&!favs.size){list.innerHTML=empty('Star your teams','Tap any fixture, then tap ☆ next to a team. Their games collect here and the next one goes in the header.');return}
@@ -484,8 +533,9 @@ sheet.addEventListener('click',e=>{
 });
 $('vDay').onclick=()=>{view='day';store.set('md-view',view);render()};
 $('vAll').onclick=()=>{view='all';store.set('md-view',view);render()};
+$('vEng').onclick=()=>{view='eng';store.set('md-view',view);render();scrollTo({top:document.querySelector('.filters').offsetTop-70,behavior:'smooth'})};
 $('vWhu').onclick=()=>{view='whu';store.set('md-view',view);render();scrollTo({top:document.querySelector('.filters').offsetTop-70,behavior:'smooth'})};
-$('q').addEventListener('input',e=>{q=e.target.value;if(view==='whu')view='all';if(q.trim()&&view==='day'&&!filtered().some(f=>f.d===sel)){view='all'}draw();drawChips()});
+$('q').addEventListener('input',e=>{q=e.target.value;if(view==='whu'||view==='eng')view='all';if(q.trim()&&view==='day'&&!filtered().some(f=>f.d===sel)){view='all'}draw();drawChips()});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&sheet.classList.contains('on'))return closeSheet();
   if(sheet.classList.contains('on')||e.target.tagName==='INPUT')return;
