@@ -137,6 +137,39 @@ body{background:transparent}
 .seg,.search,.chip:not([aria-pressed=true]),.empty{background:rgb(8 18 60/.7)!important;backdrop-filter:blur(6px)}
 .ctrl{background:rgb(4 10 38/.82)!important}
 @media(prefers-reduced-motion:no-preference){.sky .tw{animation:tw 4s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}.sky .ring{animation:glow 6s ease-in-out infinite alternate}@keyframes glow{to{opacity:.7}}}
+
+/* West Ham tab */
+.seg button.whu[aria-pressed=true]{background:linear-gradient(135deg,#7a263a,#5a1a2b);color:#fff}
+.seg button.whu{color:#d9a3b3}
+body.v-whu .chips{display:none}
+.whu-hero{position:relative;overflow:hidden;border-radius:18px;padding:18px;margin:6px 0 14px;border:1px solid rgb(255 255 255/.12);
+ background:radial-gradient(90% 120% at 100% 0%,rgb(27 177 231/.45),transparent 55%),linear-gradient(140deg,#7a263a 0%,#4b1424 60%,#2a0d18 100%);box-shadow:0 14px 34px rgb(0 0 0/.4)}
+.whu-hero::after{content:"";position:absolute;right:-30px;bottom:-30px;width:170px;height:170px;border-radius:50%;border:16px solid rgb(27 177 231/.18)}
+.whu-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.whu-top .bd{width:48px;height:48px;font-size:13px;box-shadow:0 0 0 3px #1bb1e7}
+.whu-top h2{margin:0;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.8px}
+.whu-top p{margin:2px 0 0;color:#f3d6de;font-size:13px;font-weight:600}
+.whu-next{position:relative;z-index:1;margin-top:16px;padding:14px;border-radius:14px;background:rgb(0 0 0/.25);border:1px solid rgb(255 255 255/.1);width:100%;text-align:left;display:grid;gap:4px}
+.whu-next small{color:#9fe3ff;font-weight:700;font-size:12px}
+.whu-next b{font-size:20px;line-height:1.2}
+.whu-next span{color:#f3d6de;font-size:14px;font-weight:600}
+.form{position:relative;z-index:1;display:flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:700;color:#f3d6de;flex-wrap:wrap}
+.form i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;color:#fff}
+.form .W{background:#1aa86a}.form .D{background:#6b7393}.form .L{background:#d23c4f}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{background:rgb(0 0 0/.22);border-radius:10px;padding:8px 10px}
+.stats b{display:block;font-size:22px;line-height:1.1}.stats span{font-size:12px;color:#f3d6de;font-weight:600}
+.wrow{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.gh+.wrow{border-top:0}
+.wrow .dt{font-size:12px;font-weight:700;color:var(--mute);line-height:1.25}
+.wrow .dt b{display:block;white-space:nowrap;font-size:20px;color:var(--ink);line-height:1}
+.wrow .op{display:flex;align-items:center;gap:10px;font-weight:600;line-height:1.2}
+.wrow .op em{font-style:normal;font-size:11px;font-weight:800;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:2px}
+.res{display:flex;align-items:center;gap:6px;font-size:22px;line-height:1}
+.res i{font-style:normal;font:800 11px/1 Manrope,sans-serif;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff}
+.res .W{background:#1aa86a}.res .D{background:#6b7393}.res .L{background:#d23c4f}
+.ko2{font-size:22px;line-height:1;text-align:right}
+.fx.whu-game{box-shadow:inset 3px 0 0 #7a263a}
 </style>
 </head>
 <body>
@@ -187,8 +220,9 @@ body{background:transparent}
     <div class="seg" role="group" aria-label="View">
       <button id="vDay" aria-pressed="true">Day</button>
       <button id="vAll" aria-pressed="false">All upcoming</button>
+      <button id="vWhu" class="whu" aria-pressed="false">⚒ West Ham</button>
     </div>
-    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Find a team" autocomplete="off"></label>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Find any team" autocomplete="off"></label>
   </div>
   <div class="chips" id="chips"></div>
 </div>
@@ -274,6 +308,16 @@ ch:[
 ['2026-12-13','14:00','Lincoln City','Norwich City']
 ]};
 
+// West Ham United 2026/27 Championship: [date, UK time, opponent, H/A, score (West Ham first)]
+const WHU=[
+['2026-10-31','15:00','West Bromwich Albion','H','1-3'],['2026-11-04','19:45','Cardiff City','A','3-3'],
+['2026-11-07','15:00','Blackburn Rovers','A','1-2'],['2026-11-21','15:00','Preston North End','H','1-1'],
+['2026-11-24','19:45','Portsmouth','A','0-1'],['2026-11-28','15:00','Stoke City','H','1-0'],
+['2026-12-04','20:00','Sheffield United','A'],['2026-12-08','20:00','Middlesbrough','H'],
+['2026-12-12','15:00','Bristol City','H'],['2026-12-19','12:30','Birmingham City','A'],
+['2026-12-26','15:00','Norwich City','H'],['2026-12-29','20:15','Southampton','A'],
+['2027-01-01','15:00','Bristol City','A']];
+const WHU_STATS={played:18,pts:27,manager:'Scott Parker'};
 const EVENTS=[['2026-12-06','Euro 2028 qualifying draw','Groups for qualifying are drawn; the first games are in the 22–30 March 2027 window.']];
 const NEXT_INT='No men’s senior internationals until the March 2027 window (22–30 Mar): Nations League quarter-finals and the first Euro 2028 qualifiers.';
 const FIRST='2026-11-24',LAST='2026-12-21';
@@ -297,8 +341,8 @@ const todayISO=iso(new Date());
 const dates=[];for(let d=parse(FIRST);iso(d)<=LAST;d.setDate(d.getDate()+1))dates.push(iso(d));
 let sel=dates.includes(todayISO)?todayISO:(todayISO<FIRST?FIRST:LAST);
 let comp=store.get('md-comp','all'),view=store.get('md-view','day'),q='';
-let favs=new Set(store.get('md-favs',[]));
-if(!['all','pl','ucl','ch','int','fav'].includes(comp))comp='all';
+let favs=new Set(store.get('md-favs',['West Ham United']));
+if(!['all','pl','ucl','ch','int','fav'].includes(comp))comp='all';if(!['day','all','whu'].includes(view))view='day';
 
 const $=id=>document.getElementById(id);
 const strip=$('strip'),list=$('list'),chips=$('chips'),hero=$('hero');
@@ -338,13 +382,14 @@ function drawStrip(){
 function drawChips(){
   const opts=[['all','All',''],...ORDER.map(k=>[k,COMPS[k].name,COMPS[k].c]),['fav','★ My teams'+(favs.size?` (${favs.size})`:''),'']];
   chips.innerHTML=opts.map(([k,n,c])=>`<button class="chip" data-c="${k}" aria-pressed="${comp===k}">${c?`<i style="background:${c}"></i>`:''}${esc(n)}</button>`).join('');
-  $('vDay').setAttribute('aria-pressed',view==='day');$('vAll').setAttribute('aria-pressed',view==='all');
+  $('vDay').setAttribute('aria-pressed',view==='day');$('vAll').setAttribute('aria-pressed',view==='all');$('vWhu').setAttribute('aria-pressed',view==='whu');document.body.classList.toggle('v-whu',view==='whu');
 }
 function row(f){
   const st=status(f);let gh='',ga='',wh='',wa='';
   if(f.score){const[a,b]=f.score.split('-').map(Number);gh=a;ga=b;if(a>b){wh='win';wa='lose'}else if(b>a){wh='lose';wa='win'}}
   const tm=(n,g,w)=>`<span class="team ${w}">${badge(n)}<span class="nm">${esc(n)}</span>${favs.has(n)?'<span class="star" aria-label="starred">★</span>':''}${g!==''?`<span class="g num">${g}</span>`:''}</span>`;
-  return `<button class="fx" data-id="${esc(f.id)}" aria-label="${esc(f.h)} v ${esc(f.a)}, ${f.score?'full time '+esc(f.score):esc(f.t)}">
+  const isW=(f.h==='West Ham United'||f.a==='West Ham United')?' whu-game':'';
+  return `<button class="fx${isW}" data-id="${esc(f.id)}" aria-label="${esc(f.h)} v ${esc(f.a)}, ${f.score?'full time '+esc(f.score):esc(f.t)}">
     <span class="t"><span class="k num">${f.score?'FT':esc(f.t)}</span>${st&&!f.score?`<span class="s ${st.cls}">${st.txt}</span>`:''}</span>
     <span class="teams">${tm(f.h,gh,wh)}${tm(f.a,ga,wa)}</span>
     <span class="tv">${f.comp==='pl'&&f.info?esc(tvShort(f.info)):''}</span></button>`;
@@ -367,7 +412,28 @@ function filtered(){
     .sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t)||a.h.localeCompare(b.h));
 }
 function empty(t,s){return `<div class="empty"><b>${t}</b>${s}</div>`}
+function drawWhu(){
+  const now=Date.now(),me='West Ham United';
+  const games=WHU.map(r=>({d:r[0],t:r[1],opp:r[2],ha:r[3],score:r[4]||''}));
+  const res=games.filter(g=>g.score),up=games.filter(g=>!g.score&&new Date(g.d+'T'+g.t+':00')-now>-115*60000);
+  const out=g=>{const[a,b]=g.score.split('-').map(Number);return a>b?'W':a<b?'L':'D'};
+  const nx=up[0];
+  const fxOf=g=>fixtures.find(f=>f.d===g.d&&(f.h===me||f.a===me));
+  const dd=d=>{const x=parse(d);return `<span class="dt">${DAYS[x.getDay()]}<b class="num">${x.getDate()} ${MON[x.getMonth()]}</b></span>`};
+  const line=g=>`<span class="op">${badge(g.opp)}<span>${esc(g.opp)} <em>${g.ha==='H'?'H':'A'}</em></span></span>`;
+  let h=`<div class="whu-hero"><div class="whu-top">${badge(me)}<div><h2 class="num">West Ham</h2><p>Championship 2026/27 · ${esc(WHU_STATS.manager)}</p></div></div>`;
+  if(nx){const ko=new Date(nx.d+'T'+nx.t+':00');const f=fxOf(nx);
+    h+=`<button class="whu-next"${f?` data-id="${esc(f.id)}"`:''}><small>NEXT MATCH · ${ko<=now?'LIVE NOW':esc(countdown(ko-now).toUpperCase())}</small>
+      <b>${nx.ha==='H'?'West Ham v '+esc(nx.opp):esc(nx.opp)+' v West Ham'}</b><span>${esc(longDate(nx.d))} · ${esc(nx.t)} · ${nx.ha==='H'?'London Stadium':'Away'}</span></button>`}
+  h+=`<div class="form">Form ${res.slice(-5).map(g=>`<i class="${out(g)}" title="${esc(g.opp)} ${esc(g.score)}">${out(g)}</i>`).join('')}</div>
+   <div class="stats"><div><b class="num">${WHU_STATS.played}</b><span>Played</span></div><div><b class="num">${WHU_STATS.pts}</b><span>Points</span></div><div><b class="num">${up.length}</b><span>Fixtures ahead</span></div></div></div>`;
+  h+=`<div class="grp" style="--c:#1bb1e7"><div class="gh"><i></i>Upcoming<small>UK times</small></div>${up.map(g=>{const f=fxOf(g);
+    return `<${f?'button class="wrow fx" data-id="'+esc(f.id)+'" style="border-left:0"':'div class="wrow"'}>${dd(g.d)}${line(g)}<span class="ko2 num">${esc(g.t)}</span></${f?'button':'div'}>`}).join('')||'<div class="event"><span>No more fixtures loaded.</span></div>'}</div>`;
+  h+=`<div class="grp" style="--c:#7a263a"><div class="gh"><i></i>Recent results<small>West Ham score first</small></div>${res.slice().reverse().map(g=>`<div class="wrow">${dd(g.d)}${line(g)}<span class="res num"><i class="${out(g)}">${out(g)}</i>${esc(g.score.replace('-','–'))}</span></div>`).join('')}</div>`;
+  list.innerHTML=h;
+}
 function draw(){
+  if(view==='whu')return drawWhu();
   const fs=filtered();let html='';
   if(comp==='fav'&&!favs.size){list.innerHTML=empty('Star your teams','Tap any fixture, then tap ☆ next to a team. Their games collect here and the next one goes in the header.');return}
   if(view==='day'){
@@ -408,6 +474,7 @@ const byId=id=>fixtures.find(x=>x.id===id);
 strip.addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=b.dataset.d;view='day';store.set('md-view',view);render()}});
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){comp=b.dataset.c;store.set('md-comp',comp);render()}});
 list.addEventListener('click',e=>{const b=e.target.closest('.fx');if(b&&byId(b.dataset.id))openSheet(byId(b.dataset.id))});
+list.addEventListener('click',e=>{const b=e.target.closest('.whu-next[data-id]');if(b&&byId(b.dataset.id))openSheet(byId(b.dataset.id))});
 hero.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&byId(b.dataset.id))openSheet(byId(b.dataset.id))});
 sheet.addEventListener('click',e=>{
   if(e.target===sheet||e.target.id==='close')return closeSheet();
@@ -417,7 +484,8 @@ sheet.addEventListener('click',e=>{
 });
 $('vDay').onclick=()=>{view='day';store.set('md-view',view);render()};
 $('vAll').onclick=()=>{view='all';store.set('md-view',view);render()};
-$('q').addEventListener('input',e=>{q=e.target.value;if(q.trim()&&view==='day'&&!filtered().some(f=>f.d===sel)){view='all'}draw();drawChips()});
+$('vWhu').onclick=()=>{view='whu';store.set('md-view',view);render();scrollTo({top:document.querySelector('.filters').offsetTop-70,behavior:'smooth'})};
+$('q').addEventListener('input',e=>{q=e.target.value;if(view==='whu')view='all';if(q.trim()&&view==='day'&&!filtered().some(f=>f.d===sel)){view='all'}draw();drawChips()});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&sheet.classList.contains('on'))return closeSheet();
   if(sheet.classList.contains('on')||e.target.tagName==='INPUT')return;
