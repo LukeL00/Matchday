@@ -281,15 +281,19 @@ const COMPS={pl:{name:'Premier League',c:'var(--pl)'},ucl:{name:'Champions Leagu
 const ORDER=['pl','ucl','ch','int'];
 const RAW={
 pl:[
-['2026-12-01','20:00','Coventry City','Ipswich Town','Sky Sports'],
-['2026-12-02','19:30','Chelsea','Crystal Palace','Sky Sports'],['2026-12-02','19:30','Hull City','Nottingham Forest','Sky Sports'],
-['2026-12-02','19:30','Liverpool','Sunderland','Sky Sports'],['2026-12-02','19:30','Manchester City','Leeds United','Sky Sports'],
-['2026-12-02','20:15','AFC Bournemouth','Brighton','Sky Sports'],['2026-12-02','20:15','Aston Villa','Everton','Sky Sports'],
-['2026-12-02','20:15','Brentford','Arsenal','Sky Sports'],['2026-12-02','20:15','Newcastle United','Manchester United','Sky Sports'],
-['2026-12-03','20:00','Tottenham Hotspur','Fulham','Sky Sports'],
-['2026-12-05','12:30','Chelsea','Liverpool','TNT Sports'],['2026-12-05','15:00','Aston Villa','Crystal Palace'],
-['2026-12-05','15:00','AFC Bournemouth','Hull City'],['2026-12-05','15:00','Manchester United','Coventry City'],
-['2026-12-05','15:00','Leeds United','Ipswich Town'],['2026-12-05','17:30','Nottingham Forest','Brighton','Sky Sports'],
+['2026-11-27','20:00','Nottingham Forest','Chelsea','Sky Sports','3-2'],
+['2026-11-28','15:00','Leeds United','Coventry City','','3-0','',1],['2026-11-28','15:00','Manchester United','Brentford','','0-4','',1],['2026-11-28','15:00','Ipswich Town','Aston Villa','','2-2','',1],
+['2026-11-29','12:00','Everton','Liverpool','TNT Sports','1-1'],['2026-11-29','14:00','Brighton','Newcastle United','','0-1','',1],['2026-11-29','14:00','Crystal Palace','Hull City','','2-3','',1],
+['2026-11-29','14:00','Sunderland','Tottenham Hotspur','','0-2','',1],['2026-11-29','14:00','Fulham','AFC Bournemouth','','1-2','',1],['2026-11-29','16:30','Arsenal','Manchester City','Sky Sports','2-2'],
+['2026-12-01','20:00','Coventry City','Ipswich Town','Sky Sports','2-0'],
+['2026-12-02','19:30','Chelsea','Crystal Palace','Sky Sports','2-1'],['2026-12-02','19:30','Hull City','Nottingham Forest','Sky Sports','1-1'],
+['2026-12-02','19:30','Liverpool','Sunderland','Sky Sports','2-1'],['2026-12-02','19:30','Manchester City','Leeds United','Sky Sports','2-0'],
+['2026-12-02','20:15','AFC Bournemouth','Brighton','Sky Sports','0-0'],['2026-12-02','20:15','Aston Villa','Everton','Sky Sports','2-1'],
+['2026-12-02','20:15','Brentford','Arsenal','Sky Sports','1-1'],['2026-12-02','20:15','Newcastle United','Manchester United','Sky Sports','2-1'],
+['2026-12-03','20:00','Tottenham Hotspur','Fulham','Sky Sports','1-1'],
+['2026-12-05','12:30','Chelsea','Liverpool','TNT Sports','3-0'],['2026-12-05','15:00','Aston Villa','Crystal Palace','','3-3'],
+['2026-12-05','15:00','AFC Bournemouth','Hull City','','0-2'],['2026-12-05','15:00','Manchester United','Coventry City','','','Delayed'],
+['2026-12-05','15:00','Leeds United','Ipswich Town','','2-1'],['2026-12-05','17:30','Nottingham Forest','Brighton','Sky Sports'],
 ['2026-12-05','20:00','Brentford','Manchester City','Sky Sports'],
 ['2026-12-06','14:00','Everton','Fulham','Sky Sports'],['2026-12-06','14:00','Newcastle United','Sunderland','Sky Sports'],
 ['2026-12-06','16:30','Tottenham Hotspur','Arsenal','Sky Sports'],
@@ -329,12 +333,16 @@ ucl:[
 ['2026-12-09','20:00','Stuttgart','Lille','Matchday 6']
 ],
 ch:[
+['2026-11-28','12:30','Blackburn Rovers','Charlton Athletic','','1-0'],['2026-11-28','12:30','Lincoln City','Wolverhampton Wanderers','','0-0'],['2026-11-28','12:30','Preston North End','Norwich City','','1-1'],
+['2026-11-28','15:00','Birmingham City','Bolton Wanderers','','2-4'],['2026-11-28','15:00','Derby County','Watford','','0-0'],['2026-11-28','15:00','Millwall','Burnley','','0-1'],
+['2026-11-28','15:00','Queens Park Rangers','Sheffield United','','1-1'],['2026-11-28','15:00','West Bromwich Albion','Bristol City','','1-0'],['2026-11-28','15:00','West Ham United','Stoke City','','1-0'],
+['2026-11-28','15:00','Wrexham','Portsmouth','','1-0'],['2026-11-29','12:00','Swansea City','Cardiff City','','3-0'],
 ['2026-12-04','20:00','Sheffield United','West Ham United','','1-1'],
-['2026-12-05','12:30','Watford','Millwall'],['2026-12-05','12:30','Middlesbrough','Derby County'],
-['2026-12-05','12:30','Bristol City','Swansea City'],['2026-12-05','12:30','Bolton Wanderers','Blackburn Rovers'],
-['2026-12-05','15:00','Wolverhampton Wanderers','Southampton'],['2026-12-05','15:00','Stoke City','Queens Park Rangers'],
-['2026-12-05','15:00','Portsmouth','West Bromwich Albion'],['2026-12-05','15:00','Norwich City','Wrexham'],
-['2026-12-05','15:00','Charlton Athletic','Birmingham City'],['2026-12-05','15:00','Cardiff City','Lincoln City'],
+['2026-12-05','12:30','Watford','Millwall','','1-2'],['2026-12-05','12:30','Middlesbrough','Derby County','','1-1'],
+['2026-12-05','12:30','Bristol City','Swansea City','','2-4'],['2026-12-05','12:30','Bolton Wanderers','Blackburn Rovers','','3-1'],
+['2026-12-05','15:00','Wolverhampton Wanderers','Southampton','','4-1'],['2026-12-05','15:00','Stoke City','Queens Park Rangers','','1-0'],
+['2026-12-05','15:00','Portsmouth','West Bromwich Albion','','0-2'],['2026-12-05','15:00','Norwich City','Wrexham','','1-1'],
+['2026-12-05','15:00','Charlton Athletic','Birmingham City','','2-1'],['2026-12-05','15:00','Cardiff City','Lincoln City','','3-2'],
 ['2026-12-06','12:00','Burnley','Preston North End'],
 ['2026-12-08','19:45','Wrexham','Charlton Athletic'],['2026-12-08','19:45','West Bromwich Albion','Cardiff City'],
 ['2026-12-08','19:45','Swansea City','Bolton Wanderers'],['2026-12-08','19:45','Queens Park Rangers','Wolverhampton Wanderers'],
@@ -377,7 +385,7 @@ const CLUB={'England':['#ffffff','ENG',1],'Norway':['#BA0C2F','NOR'],'Spain':['#
 'Bodø/Glimt':['#FFD400','BOD',1],'LASK':['#1a1a1a','LAS'],'Galatasaray':['#A90432','GAL'],'Borussia Dortmund':['#FDE100','BVB',1],'Como':['#1C3F94','COM'],'AEK Athens':['#FFD700','AEK',1],'Feyenoord':['#E30613','FEY'],'Porto':['#00428C','FCP'],'Napoli':['#12A0D7','NAP'],'Leipzig':['#DD0741','RBL'],'Lens':['#EC1C24','RCL'],'Real Madrid':['#00529F','RMA'],'PSV Eindhoven':['#ED1C24','PSV'],'Slovan Bratislava':['#4FA3DC','SLO'],'Real Betis':['#00954C','BET'],'Sabah':['#0B2D6B','SAB'],'Barcelona':['#A50044','BAR'],'Slavia Praha':['#C8102E','SLA'],'Villarreal':['#FFE667','VIL',1],'Atlético de Madrid':['#CB3524','ATM'],'Viking':['#002F6C','VIK'],'Club Brugge':['#005BA9','BRU'],'Inter':['#0068A8','INT'],'Stuttgart':['#E32219','VFB'],'Shakhtar Donetsk':['#F58220','SHA',1],'Fenerbahçe':['#002D72','FEN'],'Lille':['#E01E13','LIL'],'Bayern München':['#DC052D','FCB'],'Paris Saint-Germain':['#004170','PSG'],'Roma':['#8E1F2F','ROM'],'Sporting CP':['#008057','SCP']};
 
 const fixtures=[];
-for(const k of ORDER) for(const r of RAW[k]||[]) fixtures.push({comp:k,d:r[0],t:r[1],h:r[2],a:r[3],info:r[4]||'',score:r[5]||'',id:k+r[0]+r[2]});
+for(const k of ORDER) for(const r of RAW[k]||[]) fixtures.push({comp:k,d:r[0],t:r[1],h:r[2],a:r[3],info:r[4]||'',score:r[5]||'',note:r[6]||'',tu:!!r[7],id:k+r[0]+r[2]});
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -397,7 +405,7 @@ const SKY_MAIN={'2026-12-04Sheffield United':'Sky Sports Main Event & Football',
 const PRIME={'2026-11-24':'Arsenal','2026-12-08':'Barcelona'};
 const isBlackout=f=>parse(f.d).getDay()===6&&f.t>='14:45'&&f.t<='17:15';
 function ukTV(f){
-  if(f.comp==='pl'){if(f.info)return{name:f.info.split(' · ')[0],long:f.info,short:tvShort(f.info).replace(' Sports','')};return{blackout:true}}
+  if(f.comp==='pl'){if(f.tu)return{name:'',long:'',short:''};if(f.info)return{name:f.info.split(' · ')[0],long:f.info,short:tvShort(f.info).replace(' Sports','')};return{blackout:true}}
   if(f.comp==='ch'){if(isBlackout(f))return{blackout:true};const m=SKY_MAIN[f.d+f.h];return m?{name:'Sky Sports',long:m,short:'Sky'}:{name:'Sky Sports+',long:'Sky Sports+ (streaming, included with Sky Sports)',short:'Sky+'}}
   if(f.comp==='ucl'){return PRIME[f.d]===f.h?{name:'Prime Video',long:'Amazon Prime Video — included with Prime',short:'Prime'}:{name:'TNT Sports',long:'TNT Sports / HBO Max',short:'TNT'}}
   return{name:'',long:'',short:''};
@@ -417,6 +425,7 @@ function badge(n){const c=CLUB[n]||['#556','?'];const code=c[1]==='?'?n.slice(0,
   return `<span class="bd" style="--bc:${c[0]};--bt:${c[2]?'#111':'#fff'}" aria-hidden="true">${esc(code)}</span>`}
 function status(f){
   if(f.score)return{cls:'',txt:'FT'};
+  if(f.note&&Date.now()-koDate(f)<5*36e5)return{cls:'lv',txt:'● '+f.note};
   const m=(Date.now()-koDate(f))/60000;
   if(m<0)return null;if(m<115)return{cls:'lv',txt:'● Live'};return{cls:'',txt:'Played'};
 }
@@ -530,7 +539,7 @@ function draw(){
     if(g)html+=g;
     else if(comp==='int')html+='';
     else if(q.trim())html+=empty(`Nothing for “${esc(q)}” on this day`,'Switch to All upcoming to see every game for that team.');
-    else if(sel<todayISO)html+=empty('No results stored for this date','Only Champions League scores from before today are included.');
+    else if(sel<todayISO)html+=empty('No results stored for this date','Results are stored from 24 November onwards.');
     else html+=empty('No games in these competitions today','The coloured dots on the dates show which days have fixtures.');
   }else{
     const up=fs.filter(f=>f.d>=todayISO);
@@ -550,7 +559,7 @@ function openSheet(f,tab){
   openF=f;const st=status(f);const[sh,sa]=f.score?f.score.split('-'):['',''];
   const fb=t=>`<button class="btn${favs.has(t)?' on':''}" data-fav="${esc(t)}">${favs.has(t)?'★':'☆'} ${esc(t)}</button>`;
   const u=ukTV(f),ab=ABROAD[f.comp]||[];
-  const match=`<dl><dt>Date</dt><dd>${esc(longDate(f.d))}</dd><dt>Kick-off</dt><dd>${esc(f.t)} UK</dd>
+  const match=`<dl><dt>Date</dt><dd>${esc(longDate(f.d))}</dd><dt>Kick-off</dt><dd>${f.tu?'Time not recorded':esc(f.t)+' UK'}</dd>
    <dt>UK TV</dt><dd>${u.blackout?'Not shown live (3pm blackout)':esc(u.name||'—')}</dd>
    <dt>Status</dt><dd>${st?esc(st.txt==='FT'?'Full time':st.txt.replace('● ','')):esc(countdown(koDate(f)-Date.now()).replace('in ','Kicks off in '))}</dd></dl>`;
   const watch=`<div class="w-uk ${u.blackout?'off':''}"><small>IN THE UK</small>${u.blackout
