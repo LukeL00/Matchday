@@ -1,5 +1,5 @@
 // Matchday offline cache. Bump VERSION whenever the fixtures are updated.
-const VERSION = 'matchday-v4';
+const VERSION = 'matchday-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
