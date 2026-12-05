@@ -212,6 +212,23 @@ body.v-eng .chips{display:none}
 .w-list b{display:block;font-size:15px}.w-list span{color:var(--mute);font-size:13.5px;line-height:1.35}
 .w-note{margin:10px 0 16px;color:var(--mute);font-size:12.5px}
 .card{max-height:92vh;overflow-y:auto}
+
+/* scorers */
+.sl{display:block;margin:-3px 0 2px 38px;font-size:12px;line-height:1.35;color:var(--mute);font-weight:500}
+.tl{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px;position:relative}
+.tl:before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tl li{display:flex;align-items:center;gap:10px;width:50%;position:relative}
+.tl li.h{flex-direction:row-reverse;text-align:right;padding-right:16px}
+.tl li.a{margin-left:50%;padding-left:16px}
+.tl .mn{flex:none;font-size:17px;color:var(--acc);min-width:34px}
+.tl li.h .mn{text-align:right}
+.tl .pl{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;line-height:1.25}
+.tl .pl b{font-weight:700}.tl .rs{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+.tl li.h .pl{flex-direction:row-reverse}
+.tl em{font-style:normal;font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase}
+.tl .ball{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #0b1a55,0 0 6px rgb(56 214 255/.6);flex:none}
+.tl .card{width:8px;height:11px;border-radius:2px;background:#ff4d5e;flex:none}
+@media(max-width:600px){.sl{margin-left:36px;font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -376,6 +393,33 @@ const ENG_RES=[
  ['15 Nov','Spain','A','3-2'],['12 Nov','Croatia','H','2-1'],['Oct','Czechia','H','3-0'],
  ['Oct','Croatia','A','7-0'],['Sep','Czechia','A','2-0'],['Sep','Spain','H','2-3']];
 const WHU_STATS={played:19,pts:28,manager:'Scott Parker'};
+// Goals: 'date|home team': [[side h/a, player, minute, type: pen|og|red]]
+const GOALS={
+'2026-11-27|Nottingham Forest':[['h','Igor Jesus','5'],['h','Gibbs-White','51','pen'],['a','Emegha','54'],['h','Gibbs-White','72'],['a','Emegha','89']],
+'2026-11-28|West Ham United':[['h','Mavropanos','71']],
+'2026-11-29|Arsenal':[['a','Haaland','34'],['h','Havertz','40'],['a','Enzo Fernández','48'],['h','Timber','83']],
+'2026-12-01|Coventry City':[['h','Thomas-Asante','42'],['h','Thomas-Asante','88']],
+'2026-12-02|Chelsea':[['a','Mateta','49'],['h','Colwill','90+4'],['h','Estêvão','90+6']],
+'2026-12-02|Hull City':[['a','Yates','43'],['h','McBurnie','45+10','pen']],
+'2026-12-02|Liverpool':[['h','Wirtz','9'],['a','Isidor','33'],['h','Barcola','90+5']],
+'2026-12-02|Manchester City':[['h','Enzo Fernández','28'],['h','Haaland','40']],
+'2026-12-02|Aston Villa':[['a',"O'Brien",'7'],['h','João Gomes','60'],['h','Madjo','75']],
+'2026-12-02|Brentford':[['a','Eze','29'],['h','Ouattara','88']],
+'2026-12-02|Newcastle United':[['h','Barnes','30'],['h','Barnes','85'],['a','Shaw','88']],
+'2026-12-02|AFC Bournemouth':[],
+'2026-12-03|Tottenham Hotspur':[['a','Muniz','21'],['h','Bergvall','60']],
+'2026-12-04|Sheffield United':[['h','Bamford','12'],['a','Souček','55']],
+'2026-12-05|Chelsea':[['h','Caicedo','17'],['a','Barcola','60','red'],['h','Emegha','82'],['h','Estêvão','87']],
+'2026-12-05|AFC Bournemouth':[['a','Gourna-Douath','29'],['a','Belloumi','67']],
+'2026-12-05|Aston Villa':[['a','Mateta','13'],['a','Pino','35'],['a','Mateta','42'],['h','Alysson Edward','79'],['h','Madjo','84'],['h','Mbaye','90+5']],
+'2026-12-05|Leeds United':[['h','Calvert-Lewin','4'],['a','Florentino Luís','68'],['h','Calvert-Lewin','90+1']],
+'2026-12-05|Bolton Wanderers':[['h','Iling-Junior','25'],['h','Rodrigues','28'],['h','Forino','42'],['a','Cantwell','53']],
+'2026-12-05|Cardiff City':[['h','Moylan','11'],['h','Moylan','40'],['h','R. Colwill','43'],['a','Hackett-Fairchild','60'],['a','Hackett-Fairchild','63']],
+'2026-12-05|Charlton Athletic':[['a','Laird','31'],['h','Grant','37'],['h','Bindon','47']]};
+const minVal=m=>{const[a,b]=String(m).split('+');return +a+(+b||0)/100};
+const goalsOf=f=>GOALS[f.d+'|'+f.h];
+const fmtMin=g=>`${esc(g[2])}'${g[3]==='pen'?' (pen)':g[3]==='og'?' (og)':''}`;
+function sideLine(list){const by={};const order=[];for(const g of list){if(g[3]==='red')continue;if(!by[g[1]]){by[g[1]]=[];order.push(g[1])}by[g[1]].push(fmtMin(g))}return order.map(n=>`${esc(n)} ${by[n].join(', ')}`).join(' · ')}
 const EVENTS=[['2026-12-06','Euro 2028 qualifying draw','Groups for qualifying are drawn; the first games are in the 22–30 March 2027 window.']];
 const NEXT_INT='No men’s senior internationals until the March 2027 window (22–30 Mar): Nations League quarter-finals and the first Euro 2028 qualifiers.';
 const FIRST='2026-11-24',LAST='2026-12-21';
@@ -464,9 +508,10 @@ function row(f){
   if(f.score){const[a,b]=f.score.split('-').map(Number);gh=a;ga=b;if(a>b){wh='win';wa='lose'}else if(b>a){wh='lose';wa='win'}}
   const tm=(n,g,w)=>`<span class="team ${w}">${badge(n)}<span class="nm">${esc(n)}</span>${favs.has(n)?'<span class="star" aria-label="starred">★</span>':''}${g!==''?`<span class="g num">${g}</span>`:''}</span>`;
   const isW=(f.h==='West Ham United'||f.a==='West Ham United')?' whu-game':'';
+  const gl=goalsOf(f);const sl=side=>{if(!gl)return'';const t=sideLine(gl.filter(g=>g[0]===side));return t?`<span class="sl">${t}</span>`:''};
   return `<button class="fx${isW}" data-id="${esc(f.id)}" aria-label="${esc(f.h)} v ${esc(f.a)}, ${f.score?'full time '+esc(f.score):esc(f.t)}">
     <span class="t"><span class="k num">${f.score?'FT':esc(f.t)}</span>${st&&!f.score?`<span class="s ${st.cls}">${st.txt}</span>`:''}</span>
-    <span class="teams">${tm(f.h,gh,wh)}${tm(f.a,ga,wa)}</span>
+    <span class="teams">${tm(f.h,gh,wh)}${sl('h')}${tm(f.a,ga,wa)}${sl('a')}</span>
     ${(()=>{const u=ukTV(f);if(f.score)return'<span class="tv"></span>';return u.blackout?'<span class="tv bo">No UK TV<br><b>Abroad ›</b></span>':`<span class="tv">${esc(u.short||'')}</span>`})()}</button>`;
 }
 function groups(fs,d){
@@ -559,7 +604,9 @@ function openSheet(f,tab){
   openF=f;const st=status(f);const[sh,sa]=f.score?f.score.split('-'):['',''];
   const fb=t=>`<button class="btn${favs.has(t)?' on':''}" data-fav="${esc(t)}">${favs.has(t)?'★':'☆'} ${esc(t)}</button>`;
   const u=ukTV(f),ab=ABROAD[f.comp]||[];
-  const match=`<dl><dt>Date</dt><dd>${esc(longDate(f.d))}</dd><dt>Kick-off</dt><dd>${f.tu?'Time not recorded':esc(f.t)+' UK'}</dd>
+  const gl=goalsOf(f);
+  const tl=f.score?(gl&&gl.length?`<p class="w-h">Goals & key moments</p><ol class="tl">${(()=>{let H=0,A=0;return gl.slice().sort((x,y)=>minVal(x[2])-minVal(y[2])).map(g=>{if(g[3]!=='red'){g[0]==='h'?H++:A++}return `<li class="${g[0]}${g[3]==='red'?' red':''}"><span class="mn num">${esc(g[2])}'</span><span class="pl"><i class="${g[3]==='red'?'card':'ball'}"></i><span><b>${esc(g[1])}</b>${g[3]==='pen'?' <em>pen</em>':g[3]==='og'?' <em>og</em>':''}<span class="rs">${g[3]==='red'?'Red card':H+'–'+A}</span></span></span></li>`}).join('')})()}</ol>`:gl?'<p class="w-note">No goals in this one.</p>':'<p class="w-note">Scorers for this game haven’t been added yet.</p>'):'';
+  const match=tl+`<dl><dt>Date</dt><dd>${esc(longDate(f.d))}</dd><dt>Kick-off</dt><dd>${f.tu?'Time not recorded':esc(f.t)+' UK'}</dd>
    <dt>UK TV</dt><dd>${u.blackout?'Not shown live (3pm blackout)':esc(u.name||'—')}</dd>
    <dt>Status</dt><dd>${st?esc(st.txt==='FT'?'Full time':st.txt.replace('● ','')):esc(countdown(koDate(f)-Date.now()).replace('in ','Kicks off in '))}</dd></dl>`;
   const watch=`<div class="w-uk ${u.blackout?'off':''}"><small>IN THE UK</small>${u.blackout
